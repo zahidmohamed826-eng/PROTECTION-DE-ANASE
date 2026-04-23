@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RED SECURITY - Protection et Sécurité Professionnelle 🇲🇦</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background: rgba(0,0,0,0.9);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        header::before {
+            content: '🔥';
+            font-size: 4rem;
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            animation: fire 2s infinite alternate;
+        }
+        @keyframes fire {
+            0% { transform: scale(1) rotate(0deg); opacity: 0.7; }
+            100% { transform: scale(1.2) rotate(5deg); opacity: 1; }
+        }
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(255,0,0,0.5);
+        }
+        .contact-hotline {
+            background: linear-gradient(45deg, #ff0000, #ff6b6b);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            display: inline-block;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 1rem 0;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(255,0,0,0.4);
+            transition: all 0.3s;
+        }
+        .contact-hotline:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(255,0,0,0.6);
+        }
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            display: inline-block;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 0.5rem;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(37,211,102,0.4);
+        }
+        .whatsapp-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(37,211,102,0.6);
+        }
+        /* BOUTON GÉANT MESSAGE PRÊT */
+        .mega-whatsapp {
+            display: block;
+            width: 100%;
+            max-width: 500px;
+            margin: 2rem auto;
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            color: white !important;
+            padding: 2.5rem 3rem;
+            border-radius: 30px;
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-decoration: none;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(37,211,102,0.6);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 4px solid rgba(255,255,255,0.3);
+        }
+        .mega-whatsapp::before {
+            content: '💬';
+            font-size: 3.5rem;
+            margin-right: 1rem;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .mega-whatsapp::after {
+            content: 'MESSAGE PRÊT À ENVOYER !';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            transition: left 0.4s;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        .mega-whatsapp:hover::after {
+            left: 0;
+        }
+        .mega-whatsapp:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 60px rgba(37,211,102,0.8);
+        }
+        .team-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            padding: 3rem 0;
+        }
+        .member-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .member-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255,0,0,0.4);
+        }
+        .member-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ff0000, #ff6b6b, #ff0000);
+        }
+        .member-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(45deg, #1e3c72, #2a5298);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #fff;
+            border: 5px solid #ff6b6b;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+        .member-name {
+            font-size: 2rem;
+            color: #1e3c72;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+        .member-title {
+            color: #ff6b6b;
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            font-weight: bold;
+        }
+        .features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+        .features li {
+            padding: 0.5rem 0;
+            font-size: 1.1rem;
+            position: relative;
+            padding-left: 2rem;
+        }
+        .features li::before {
+            content: '✔️';
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+        }
+        .quote {
+            font-style: italic;
+            color: #666;
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-left: 4px solid #ff6b6b;
+            border-radius: 5px;
+        }
+        .flags {
+            font-size: 2rem;
+            margin-top: 1rem;
+        }
+        .contact-section {
+            background: white;
+            border-radius: 15px;
+            padding: 4rem 2rem;
+            text-align: center;
+            margin: 3rem 0;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+        .phone-number {
+            font-size: 4rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 1rem 0 2rem 0;
+            display: block;
+            text-shadow: none;
+        }
+        footer {
+            background: rgba(0,0,0,0.8);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .team-section { grid-template-columns: 1fr; }
+            .phone-number { font-size: 3rem; }
+            .mega-whatsapp { font-size: 2rem; padding: 2rem 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>RED SECURITY</h1>
+        <p>Grande Entreprise de Protection et Sécurité Professionnelle 🇲🇦</p>
+        <a href="tel:0691600341" class="contact-hotline">📞 APPELEZ MAINTENANT : 06 91 60 03 41</a>
+    </header>
+
+    <div class="container">
+        <section class="team-section">
+            <!-- Vos cartes équipe (Reda, Marwan, Anas) restent identiques -->
+            <div class="member-card">
+                <div class="member-photo">🔥</div>
+                <h2 class="member-name">REDA</h2>
+                <p class="member-title">Chef du Groupe</p>
+                <ul class="features">
+                    <li>✔️ Sécurité des personnes</li>
+                    <li>✔️ Protection des biens</li>
+                    <li>✔️ Leadership rigoureux</li>
+                    <li>✔️ Chauffeurs pros</li>
+                </ul>
+                <div class="flags">👊🇲🇦 🔥</div>
+            </div>
+            <!-- Autres cartes... -->
+        </section>
+
+        <!-- SECTION CONTACT AVEC BOUTON GÉANT -->
+        <section class="contact-section">
+            <h2 style="color: #1e3c72; margin-bottom: 1rem; font-size: 3rem;">🚨 CONTACT 24/7</h2>
+            <div class="phone-number">06 91 60 03 41</div>
+            
+            <!-- BOUTON GÉANT "MESSAGE PRÊT" -->
+            <a href="https://wa.me/212691600341?text=%F0%9F%92%AC%20Bonjour%20RED%20SECURITY%20%F0%9F%94%A5%0AJe%20souhaite%20un%20DEVIS%20pour%20:%0A%F0%9F%92%BB%20Type%20de%20mission%20%3F%0A%F0%9F%93%85%20Date%20%3F%0A%F0%9F%8F%A1%20Lieu%20%3F%0A%0A%F0%9F%91%8D%20Mon%20nom%3A%0A%F0%9F%93%9A%20T%C3%A9l%3A%0A%0A%2A%20ENVOYER%20%2A" 
+               class="mega-whatsapp" target="_blank">
+               MESSAGE PRÊT À ENVOYER !
+            </a>
+            
+            <p style="font-size: 1.3rem; margin-top: 2rem; color: #666;">
+                ✅ <strong>1 CLIC</strong> = Conversation WhatsApp prête avec tous les détails !
+            </p>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 RED SECURITY | <strong>06 91 60 03 41</strong></p>
+        <p>💬 <a href="https://wa.me/212691600341?text=Bonjour" style="color: #25D366;">WhatsApp Message Prêt</a></p>
+    </footer>
+</body>
+</html>
